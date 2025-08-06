@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) or exit;
 /**
  * Add the gateway to WC Available Gateways
  * 
- * @since 1.0.6
+ * @since 1.0.11
  * @param array $gateways all available WC gateways
  * @return array $gateways all WC gateways + bank alfalah gateway
  */
@@ -28,7 +28,7 @@ add_filter( 'woocommerce_payment_gateways', 'bank_alfalah_add_to_gateways' );
  *
  * @class 		WC_BankAlfalah_Geteway
  * @extends		WC_Payment_Gateway
- * @version		1.0.6
+ * @version		1.0.11
  * @package		WooCommerce/Classes/Payment
  * @author 		Alfa Payment Gateway
  */
@@ -604,38 +604,86 @@ jQuery('#alfalah-account').change(function() {
                 $html_fields[] = '<input id="' . esc_attr( $key ) . '" type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '"/>';
             }
             
-            $html_form    = '<form action="' . esc_url( $this->bafl_url_payment ) . '" method="post" id="PageRedirectionForm" novalidate="novalidate">' 
-            . implode('', $html_fields) 
+            // Output the form directly
+            echo '<form action="' . esc_url( $this->bafl_url_payment ) . '" method="post" id="PageRedirectionForm" novalidate="novalidate">' 
+            . wp_kses( implode('', $html_fields), array(
+                'input' => array(
+                    'id' => array(),
+                    'type' => array(),
+                    'name' => array(),
+                    'value' => array()
+                )
+            )) 
             . '<input type="submit" class="button" id="run" value="' . esc_attr__( 'Pay via Alfa Payment Gateway', 'bank-alfalah-gateway' ) . '" />'
-            . '<script type="text/javascript">
-            jQuery(function(){
-            jQuery("body").block({
-            message: "<img src=\"' . esc_url( BAF_WOO_IMG ) . 'baf.png\" alt=\"Redirecting…\" style=\"float:left; margin-right: 10px;top:10px;\" />' . esc_js( __( 'Kindly wait, you are being redirected to Alfa Payment Gateway to complete your payment', 'bank-alfalah-gateway' ) ) . '",
-                overlayCSS:{
-                    background:       "#FFFFFF",
-                    opacity:          1,
-                    "z-index": "99999999999999999999999999999999"
-                },
-                centerX: true, // <-- only effects element blocking (page block controlled via css above) 
-                centerY: true, 
-                css: {
-                    padding:          20,
-                    textAlign:        "center",
-                    top:              "-40%",
-                    bottom: "60%",
-                    color:            "#555",
-                    backgroundColor:  "#fff",
-                    cursor:           "wait",
-                    lineHeight:       "32px",
-                    "z-index": "999999999999999999999999999999999"
-                }
+            . '</form>';
+            
+            // Output JavaScript directly to prevent escaping
+            ?>
+            <script type="text/javascript">
+            jQuery(document).ready(function(){
+                // First, block the page
+                jQuery("body").block({
+                    message: "<img src=\"<?php echo esc_url( BAF_WOO_IMG ); ?>baf.png\" alt=\"Redirecting…\" style=\"float:left; margin-right: 10px;top:10px;\" /><?php echo esc_js( __( 'Kindly wait, you are being redirected to Alfa Payment Gateway to complete your payment', 'bank-alfalah-gateway' ) ); ?>",
+                    overlayCSS:{
+                        background:       "#FFFFFF",
+                        opacity:          1,
+                        "z-index": "99999999999999999999999999999999"
+                    },
+                    centerX: true,
+                    centerY: true, 
+                    css: {
+                        padding:          20,
+                        textAlign:        "center",
+                        top:              "-40%",
+                        bottom: "60%",
+                        color:            "#555",
+                        backgroundColor:  "#fff",
+                        cursor:           "wait",
+                        lineHeight:       "32px",
+                        "z-index": "999999999999999999999999999999999"
+                    }
                 });
-            jQuery("#run").click();
+                
+                // Try multiple methods to submit the form
+                setTimeout(function() {
+                    var $runButton = jQuery("#run");
+                    var $form = jQuery("#PageRedirectionForm");
+                    
+                    if ($runButton.length > 0) {
+                        // Method 1: Try clicking the button
+                        $runButton.trigger('click');
+                        
+                        // Method 2: If button click doesn't work, try form submit
+                        setTimeout(function() {
+                            if ($form.length > 0) {
+                                $form.trigger('submit');
+                            }
+                        }, 1000);
+                        
+                        // Method 3: Try native form submission
+                        setTimeout(function() {
+                            if ($form.length > 0) {
+                                $form[0].submit();
+                            }
+                        }, 2000);
+                    } else if ($form.length > 0) {
+                        // Method 4: Direct form submission if button not found
+                        $form.trigger('submit');
+                        
+                        setTimeout(function() {
+                            $form[0].submit();
+                        }, 1000);
+                    } else {
+                        // Method 5: Fallback - try to find any submit button
+                        var $submitButton = jQuery("input[type='submit']").first();
+                        if ($submitButton.length > 0) {
+                            $submitButton.trigger('click');
+                        }
+                    }
+                }, 1500); // Wait 1.5 seconds before attempting to submit
             });
             </script>
-            </form>';
-            
-            return $html_form;
+            <?php
         }
 
         /**

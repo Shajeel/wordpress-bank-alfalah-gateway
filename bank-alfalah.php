@@ -3,7 +3,7 @@
  * Plugin Name: Bank Alfalah Payment Gateway
  * Plugin URI: https://wa.me/923474323399
  * Description: Woocommerce payment gateway for bank alfalah.
- * Version: 1.0.6
+ * Version: 1.0.11
  * Author: Shajeel ur Rehman +923474323399
  * Author URI:  https://wa.me/923474323399
  * License: GPL v2 or later
@@ -28,13 +28,13 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
          * Plugin Text Domain
          * 
          */
-        public $version   = '1.0.6';
+        public $version   = '1.0.11';
 		public $slug      = 'bank-alfalah';
         
         /**
         * Not allowed
-        * @since 1.0.6
-        * @version 1.0.6
+        * @since 1.0.11
+        * @version 1.0.11
         */
         public function __clone(){
             _doing_it_wrong( __FUNCTION__, 'Cheatin&#8217; huh?', esc_attr( $this->version ) );
@@ -42,8 +42,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
         * Not allowed
-        * @since 1.0.6
-        * @version 1.0.6
+        * @since 1.0.11
+        * @version 1.0.11
         */
         public function __wakeup(){
             _doing_it_wrong( __FUNCTION__, 'Cheatin&#8217; huh?', esc_attr( $this->version ) );
@@ -51,8 +51,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
 		 * Define
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		public function define( $name, $value, $definable = true ){
 			if ( ! defined( $name ) )
@@ -63,8 +63,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
 		 * Require File
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		public function file( $required_file ){
 			if ( file_exists( $required_file ) )
@@ -75,8 +75,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
         * Construct
-        * @since 1.0.6
-        * @version 1.0.6
+        * @since 1.0.11
+        * @version 1.0.11
         */
         public function __construct(){
             $this->define_constants();
@@ -87,8 +87,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         /**
 		 * Define Constants
 		 * First, we start with defining all requires constants if they are not defined already.
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		private function define_constants(){
 
@@ -123,8 +123,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
 		 * Include Plugin Files
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		public function includes(){
             $this->file( BAF_WOO_ADMIN . 'admin.php' );
@@ -134,8 +134,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         /**
 		 * WordPress
 		 * Next we hook into WordPress
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		public function wordpress() {
             add_action( 'admin_init', array( $this , 'bank_alfalah_check_woocommerce_plugin' ) );
@@ -150,8 +150,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
 		 * Load Plugin Textdomain
 		 * Note: load_plugin_textdomain() is no longer needed since WordPress 4.6
 		 * WordPress automatically loads translations for plugins hosted on WordPress.org
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		public function bank_alfalah_load_textdomain(){
 			$locale = apply_filters( 'plugin_locale', get_locale(), 'bank-alfalah-gateway' );
@@ -172,8 +172,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
 		 * - Secure wp_die() with escaped output
 		 * - Comprehensive security validation
 		 * 
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
         public function bank_alfalah_check_woocommerce_plugin() {
             
@@ -190,8 +190,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
 		 * Plugin add little style
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
         public function bank_alfalah_enqueue_style() {
             if(is_checkout()){
@@ -211,8 +211,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
 		 * Plugin Links
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		public function bank_alfalah_plugin_links( $actions, $plugin_file, $plugin_data, $context ){
 			$actions['_settings'] = '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=checkout&section=bank_alfalah_gateway' ) ) . '" >' . esc_html__( 'Settings', 'bank-alfalah-gateway' ) . '</a>';
@@ -222,8 +222,8 @@ if ( ! class_exists( 'WoocommerceBankAlfalah' ) ){
         
         /**
 		 * Plugin Description Links
-		 * @since 1.0.6
-		 * @version 1.0.6
+		 * @since 1.0.11
+		 * @version 1.0.11
 		 */
 		public function bank_alfalah_description_links( $links, $file ){
 			if ( $file != BAF_WOO_BASE ) return $links;

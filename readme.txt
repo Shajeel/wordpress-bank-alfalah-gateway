@@ -1,10 +1,10 @@
 === Bank Alfalah Payment Gateway ===
 Contributors: shajeelurrehman
-Tags: payment gateway, bank alfalah, woocommerce, payment, gateway, pakistan, credit card, debit card, wallet
+Tags: payment gateway, woocommerce, bank alfalah, pakistan, credit card
 Requires at least: 5.0
-Tested up to: 6.4
+Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,39 @@ For support, please contact the plugin developer at +923474323399 or visit the d
 
 == Changelog ==
 
+= 1.0.11 =
+* Fixed security issue with proper output escaping using wp_kses_post()
+* Enhanced WordPress security compliance
+* Improved form field sanitization and validation
+* Updated security best practices implementation
+* Better protection against XSS vulnerabilities
+
+= 1.0.10 =
+* Fixed JavaScript syntax error with proper quote escaping
+* Improved form submission with multiple fallback methods
+* Enhanced timing and error handling for form submission
+* Updated WordPress compatibility to 6.8
+* Fixed JavaScript display issues on frontend
+* Improved overall stability and reliability
+
+= 1.0.9 =
+* Fixed JavaScript syntax error with proper quote escaping
+* Improved form submission reliability
+* Enhanced error handling and debugging
+* Better timing for form submission attempts
+
+= 1.0.8 =
+* Improved form submission with multiple fallback methods
+* Enhanced timing and error handling for jQuery("#run").click()
+* Better debugging and console logging
+* Fixed JavaScript execution issues
+
+= 1.0.7 =
+* Fixed JavaScript display issue on frontend
+* Separated JavaScript from HTML form to prevent escaping
+* Improved output handling to prevent content filter issues
+* Enhanced overall user experience
+
 = 1.0.6 =
 * Updated plugin version to 1.0.6
 * Enhanced payment method selection stability
@@ -156,8 +189,8 @@ For support, please contact the plugin developer at +923474323399 or visit the d
 
 == Upgrade Notice ==
 
-= 1.0.6 =
-This version includes enhanced payment method selection stability, improved JavaScript performance, and better compatibility with latest WooCommerce versions for optimal user experience.
+= 1.0.11 =
+This version includes critical security improvements with proper output escaping, enhanced WordPress security compliance, and better protection against XSS vulnerabilities for optimal security and reliability.
 
 == Developer Information ==
 
